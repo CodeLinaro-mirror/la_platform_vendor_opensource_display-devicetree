@@ -10,7 +10,7 @@
 	model = "Qualcomm Technologies, Inc. SECA Single LA  Guest Virtual Machine";
 	compatible = "qcom,seca", "qcom,quinvm";
 	qcom,msm-id = <742 0x10000>, <742 0x10001>;
-	qcom,board-id = <0x0 0x1000001>;
+	qcom,board-id = <0x0 0x1000001>, <0x0 0x2000001>;
 };
 
 #include "seca-sde-hwvirt.dtsi"
