@@ -3,7 +3,7 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
-#include "shikra-sde.dtsi"
+#include <dt-bindings/clock/qcom,shikra-dispcc.h>
 #include "shikra-sde-display-common.dtsi"
 
 &soc {

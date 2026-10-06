@@ -5,10 +5,5 @@
 
 #include "shikra-sde-display-atp.dtsi"
 
-&disp_rdump_memory {
-        status = "disabled";
-};
-
-&dfps_data_memory {
-        status = "disabled";
-};
+// Disable RDUMP
+/delete-node/ &disp_rdump_memory;

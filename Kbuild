@@ -170,6 +170,7 @@ endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_SHIKRA) += display/shikra-sde.dtbo \
+		display/shikra-sde-low-ram.dtbo \
 		display/shikra-sde-display-atp-overlay.dtbo \
 		display/shikra-sde-display-cqs-cqm-evk-overlay.dtbo \
 		display/shikra-sde-display-iqs-evk-overlay.dtbo \

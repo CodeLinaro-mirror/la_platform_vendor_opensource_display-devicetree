@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+
+// Disable DFPS
+&mdss_dsi_phy0 {
+	memory-region = <0>;
+};
+
+/delete-node/ &dfps_data_memory;
+
+// Disable DPPS
+&mdss_mdp {
+	/delete-node/ qcom,sde-dspp-blocks;
+};

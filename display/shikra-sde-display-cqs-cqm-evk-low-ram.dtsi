@@ -5,19 +5,15 @@
 
 #include "shikra-sde-display-cqs-cqm-evk.dtsi"
 
+// Disable RDUMP
+/delete-node/ &disp_rdump_memory;
+
+// Disable DFPS
 &dsi_dlc0697_fhd_60_video {
 	/delete-property/ qcom,dsi-dyn-clk-enable;
 	/delete-property/ qcom,mdss-dsi-pan-enable-dynamic-fps;
-	qcom,dsi-supported-dfps-list = <>;
-	qcom,dsi-dyn-clk-type = <>;
-	qcom,mdss-dsi-pan-fps-update = <>;
-	qcom,dsi-dyn-clk-list = <>;
-};
-
-&disp_rdump_memory {
-        status = "disabled";
-};
-
-&dfps_data_memory {
-        status = "disabled";
+	/delete-property/ qcom,dsi-supported-dfps-list;
+	/delete-property/ qcom,dsi-dyn-clk-type;
+	/delete-property/ qcom,mdss-dsi-pan-fps-update;
+	/delete-property/ qcom,dsi-dyn-clk-list;
 };
