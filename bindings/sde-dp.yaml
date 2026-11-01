@@ -231,6 +231,19 @@ properties:
   compatible:
     const: qcom,msm-ext-disp
 
+  qcom,num-streams:
+    description: |
+      Number of streams managed by this msm-ext-disp instance. One audio
+      extcon is registered per stream, indexed by stream IDs from zero to
+      qcom,num-streams minus one. Set this property on the msm-ext-disp
+      node. If omitted, the driver uses MSM_EXT_DISP_DEFAULT_CODECS as the
+      default count (two). The maximum count is MSM_EXT_DISP_MAX_CODECS
+      (four). Storage is allocated for the requested number of streams.
+    $ref: /schemas/types.yaml#/definitions/uint32
+    minimum: 1
+    maximum: 4
+    default: 2
+
   qcom,dp-low-power-hw-hpd:
     description: Low power hardware HPD feature enable control node
 
@@ -420,6 +433,7 @@ examples:
   - |
     ext_disp: qcom,msm-ext-disp {
       compatible = "qcom,msm-ext-disp";
+      qcom,num-streams = <2>;
 
       ext_disp_audio_codec: qcom,msm-ext-disp-audio-codec-rx {
         compatible = "qcom,msm-ext-disp-audio-codec-rx";

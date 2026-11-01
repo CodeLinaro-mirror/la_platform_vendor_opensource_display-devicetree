@@ -8,6 +8,7 @@
 &soc {
 	ext_disp_00: qcom,msm-ext-disp-0-0 {
 		compatible = "qcom,msm-ext-disp";
+		qcom,num-streams = <4>;
 		ext_disp_audio_codec_00: qcom,msm-ext-disp-audio-codec-rx@0 {
 			compatible = "qcom,msm-ext-disp-audio-codec-rx";
 		};
@@ -15,6 +16,7 @@
 
 	ext_disp_01: qcom,msm-ext-disp-0-1 {
 		compatible = "qcom,msm-ext-disp";
+		qcom,num-streams = <4>;
 		ext_disp_audio_codec_01: qcom,msm-ext-disp-audio-codec-rx@1 {
 			compatible = "qcom,msm-ext-disp-audio-codec-rx";
 		};
@@ -22,6 +24,7 @@
 
 	ext_disp_10: qcom,msm-ext-disp-1-0 {
 		compatible = "qcom,msm-ext-disp";
+		qcom,num-streams = <4>;
 		ext_disp_audio_codec_10: qcom,msm-ext-disp-audio-codec-rx@2 {
 			compatible = "qcom,msm-ext-disp-audio-codec-rx";
 		};
@@ -29,6 +32,7 @@
 
 	ext_disp_11: qcom,msm-ext-disp-1-1 {
 		compatible = "qcom,msm-ext-disp";
+		qcom,num-streams = <4>;
 		ext_disp_audio_codec_11: qcom,msm-ext-disp-audio-codec-rx@3 {
 			compatible = "qcom,msm-ext-disp-audio-codec-rx";
 		};
