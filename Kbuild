@@ -1,6 +1,9 @@
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_ART) += display/art-sde.dtbo \
 		display/art-sde-display-rumi-overlay.dtbo \
+		display/art-sde-display-atp-overlay.dtbo \
+		display/art-sde-display-atp-lp6-overlay.dtbo \
+		display/art-sde-display-atp-firewheel-overlay.dtbo \
 		display/art-sde-display-cdp-overlay.dtbo \
 		display/art-sde-display-mtp-fig-st54l-overlay.dtbo \
 		display/art-sde-display-mtp-fig-bt-st54l-overlay.dtbo \
@@ -59,6 +62,33 @@ dtbo-$(CONFIG_ARCH_CANOE) += display/trustedvm-canoe-sde-display-mtp-overlay.dtb
 endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
+dtbo-$(CONFIG_ARCH_COAST) += display/coast-sde.dtbo \
+		display/coast-sde-display-atp-overlay.dtbo \
+		display/coast-sde-display-cdp-overlay.dtbo \
+		display/coast-sde-display-mtp-overlay.dtbo \
+		display/coast-sde-display-qrd-overlay.dtbo \
+		display/coast-sde-display-rcm-overlay.dtbo
+else
+dtbo-$(CONFIG_ARCH_COAST) += display/trustedvm-coast-sde-display-atp-overlay.dtbo \
+		display/trustedvm-coast-sde-display-cdp-overlay.dtbo \
+		display/trustedvm-coast-sde-display-mtp-overlay.dtbo \
+		display/trustedvm-coast-sde-display-qrd-overlay.dtbo \
+		display/trustedvm-coast-sde-display-rcm-overlay.dtbo
+endif
+
+ifneq ($(CONFIG_ARCH_QTI_VM), y)
+dtbo-$(CONFIG_ARCH_WAIPIO) += display/waipio-sde.dtbo \
+		display/waipio-sde-display-mtp-overlay.dtbo \
+		display/waipio-sde-display-cphy-mtp-overlay.dtbo
+else
+dtbo-$(CONFIG_ARCH_WAIPIO) += display/trustedvm-waipio-sde-display-mtp-overlay.dtbo \
+		display/trustedvm-waipio-sde-display-cdp-overlay.dtbo \
+		display/trustedvm-waipio-sde-display-rumi-overlay.dtbo \
+		display/trustedvm-waipio-sde-display-qrd-overlay.dtbo \
+		display/trustedvm-waipio-sde-display-cdp-overlay.dtbo
+endif
+
+ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_ALOR) += display/alor-sde.dtbo \
 		display/alor-sde-display-atp-overlay.dtbo \
 		display/alor-sde-display-cdp-overlay.dtbo \
@@ -82,7 +112,8 @@ dtbo-$(CONFIG_ARCH_PEBBLE) += display/pebble-sde.dtbo \
 		display/pebble-sde-display-mtp-overlay.dtbo \
 		display/pebble-sde-display-qrd-overlay.dtbo \
 		display/pebble-sde-display-rcm-overlay.dtbo \
-		display/pebble-sde-display-atp-overlay.dtbo
+		display/pebble-sde-display-atp-overlay.dtbo \
+		display/pebble-sde-display-hdk-overlay.dtbo
 else
 dtbo-$(CONFIG_ARCH_PEBBLE) += display/trustedvm-pebble-sde-display-mtp-overlay.dtbo \
 		display/trustedvm-pebble-sde-display-cdp-overlay.dtbo \
@@ -129,7 +160,8 @@ dtbo-$(CONFIG_ARCH_SUN) += display/sun-sde.dtbo \
 		display/sun-sde-display-mtp-qmp1000-v8-overlay.dtbo \
 		display/sun-sde-display-hdk-overlay.dtbo \
 		display/sun-sde-display-hdk-sec-hdmi-overlay.dtbo \
-		display/sun-sde-display-cdp-no-display-overlay.dtbo
+		display/sun-sde-display-cdp-no-display-overlay.dtbo \
+		display/sun-sde-display-iot-vc-overlay.dtbo
 else
 dtbo-$(CONFIG_ARCH_SUN) += display/trustedvm-sun-sde-display-cdp-overlay.dtbo \
 		display/trustedvm-sun-sde-display-mtp-overlay.dtbo \
@@ -138,10 +170,11 @@ endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_SHIKRA) += display/shikra-sde.dtbo \
-		display/shikra-sde-display-itp-overlay.dtbo \
-		display/shikra-sde-display-eitp-overlay.dtbo \
 		display/shikra-sde-display-atp-overlay.dtbo \
-		display/shikra-sde-display-itps-overlay.dtbo
+		display/shikra-sde-display-cqs-cqm-evk-overlay.dtbo \
+		display/shikra-sde-display-iqs-evk-overlay.dtbo \
+		display/shikra-sde-display-atp-low-ram-overlay.dtbo \
+		display/shikra-sde-display-cqs-cqm-evk-low-ram-overlay.dtbo
 else
 dtbo-$(CONFIG_ARCH_SHIKRA) += display/trustedvm-shikra-sde-display-itps-eitp-overlay.dtbo
 endif
@@ -175,9 +208,11 @@ dtbo-$(CONFIG_ARCH_BOURTZI) += display/bourtzi-sde.dtbo \
 		display/bourtzi-sde-display-cdp-amoled-overlay.dtbo \
 		display/bourtzi-sde-display-atp-amoled-overlay.dtbo \
 		display/bourtzi-sde-display-rcm-amoled-overlay.dtbo \
-		display/bourtzi-sde-display-qrd-amoled-overlay.dtbo
+		display/bourtzi-sde-display-qrd-amoled-overlay.dtbo \
+		display/bourtzi-sde-display-rcm-lcd-overlay.dtbo
 else
-dtbo-$(CONFIG_ARCH_BOURTZI) += display/trustedvm-bourtzi-sde-display-mtp-amoled-overlay.dtbo
+dtbo-$(CONFIG_ARCH_BOURTZI) += display/trustedvm-bourtzi-sde-display-mtp-amoled-overlay.dtbo \
+		display/trustedvm-bourtzi-sde-display-qrd-amoled-overlay.dtbo
 endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
@@ -259,10 +294,12 @@ dtbo-$(CONFIG_ARCH_KHAJE) += display/khaje-sde.dtbo \
 		display/khaje-sde-display-atp-overlay.dtbo \
 		display/khaje-sde-display-idp-nopmi-overlay.dtbo \
 		display/khaje-sde-display-qrd-nopmi-overlay.dtbo \
-		display/khaje-sde-display-qrd-nowcd9375-overlay.dtbo
+		display/khaje-sde-display-qrd-nowcd9375-overlay.dtbo \
+		display/khaje-iot-sde-display-idp-lp4-overlay.dtbo
 
 dtbo-$(CONFIG_ARCH_SCUBA) += display/scuba-iot-sde.dtbo \
-                display/scuba-iot-sde-display-idp-overlay.dtbo
+		display/scuba-iot-sde-display-idp-overlay.dtbo \
+		display/scuba-iot-sde-display-idp-lp4-overlay.dtbo
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 		CONFIG_OS_DTS := false
@@ -275,7 +312,8 @@ ifneq ($(CONFIG_ARCH_QTI_VM), y)
 			display/seraph-sde-display-idp-overlay.dtbo \
 			display/seraph-sde-display-idp-no-display-overlay.dtbo \
 			display/seraph-sde-display-rumi-overlay.dtbo \
-			display/seraphp-sde-display-qar-overlay.dtbo
+			display/seraphp-sde-display-qar-overlay.dtbo \
+			display/seraphp-sde-display-qar-v2-overlay.dtbo
 		endif
 endif
 
