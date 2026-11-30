@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "yupik-sde.dtsi"
+
+/ {
+
+	model = "Qualcomm Technologies, Inc. Katmai fp2 fp2p5 fp3 fp4";
+	compatible = "qcom,yupik-iot-idp", "qcom,yupik-iot", "qcom,idp";
+	qcom,msm-id = <498 0x10000>, <497 0x10000>, <575 0x10000>, <576 0x10000>;
+	qcom,board-id = <34 1>;
+	qcom,softsku-id = <2>, <3>, <4>, <8>;
+};
+
+&mdss_dsi0 {
+	/delete-property/reg;
+	/delete-property/reg-names;
+
+	reg = <0xae94000 0x400>,
+		<0xaf08000 0x4>,
+		<0x0ae36000 0x300>,
+		<0xc00c6000 0x01000>;
+	reg-names = "dsi_ctrl", "disp_cc_base", "mdp_intf_base", "disp_conf";
+};
