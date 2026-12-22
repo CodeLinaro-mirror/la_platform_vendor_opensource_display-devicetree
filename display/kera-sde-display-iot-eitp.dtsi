@@ -94,6 +94,10 @@
 	qcom,platform-sec-reset-gpio = <&tlmm 56 0>;
 };
 
+&dsi_panel_pwr_supply {
+	/delete-node/ qcom,panel-supply-entry@2;
+};
+
 &dsi_dlc0697_fhd_60_video {
 	qcom,panel-supply-entries = <&dsi_panel_pwr_supply>;
 	qcom,panel-sec-supply-entries = <&dsi_panel_pwr_supply>;
